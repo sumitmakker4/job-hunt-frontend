@@ -49,7 +49,7 @@ The app calls `/api/...`, and that's forwarded to the backend set in **`API_PROX
 ### Render (free static site)
 
 **New + → Blueprint** → pick this repo. It reads `render.yaml` and creates **job-hunt**, a static site that forwards
-`/api` to `https://job-hunt-api.onrender.com`. If your backend has a different address, change it in `render.yaml`
+`/api` to the backend's address (set in `render.yaml`). If your backend has a different address, change it in `render.yaml`
 (or in the site's **Redirects/Rewrites** settings on Render). The static site never sleeps.
 
 ### Your own server

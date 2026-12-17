@@ -10,7 +10,7 @@ services:
       # If Render gave the API a different address, change it here (Render shows it on the API's page).
       - type: rewrite
         source: /api/*
-        destination: https://job-hunt-api.onrender.com/api/*
+        destination: https://job-hunt-backend-6lvr.onrender.com/api/*
       - type: rewrite
         source: /*
         destination: /index.html

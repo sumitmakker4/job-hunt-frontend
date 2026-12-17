@@ -1,13 +1,26 @@
 // When the session expires, the app shows the login screen again.
 export const AUTH_EXPIRED = "jobhunt:auth-expired";
 
+// A free backend can take up to a minute to wake up; after this long, say so instead of spinning forever.
+const TIMEOUT_MS = 90_000;
+
 async function req(url, init = {}) {
   const isForm = init.body instanceof FormData;
-  const res = await fetch(url, {
-    credentials: "same-origin",
-    ...init,
-    headers: isForm ? init.headers : { "Content-Type": "application/json", ...(init.headers || {}) },
-  });
+  let res;
+  try {
+    res = await fetch(url, {
+      credentials: "same-origin",
+      signal: init.signal ?? AbortSignal.timeout(TIMEOUT_MS),
+      ...init,
+      headers: isForm ? init.headers : { "Content-Type": "application/json", ...(init.headers || {}) },
+    });
+  } catch (e) {
+    throw new Error(
+      e.name === "TimeoutError"
+        ? "The backend didn't answer within 90 seconds. It may still be starting, or it may be down: check its logs."
+        : "Couldn't connect to the backend. Check your internet connection, and that the backend is running.",
+    );
+  }
   if (res.status === 401 && !url.startsWith("/api/auth/")) {
     window.dispatchEvent(new Event(AUTH_EXPIRED));
   }
@@ -28,6 +41,12 @@ async function req(url, init = {}) {
     throw err;
   }
   const type = res.headers.get("content-type") || "";
+  if (type.includes("text/html")) {
+    // the frontend's own page came back: /api isn't being forwarded to the backend
+    throw new Error(
+      "Got the website instead of the backend. /api isn't being forwarded to the backend: check API_PROXY_TARGET, or the /api/* rewrite rule on the hosting.",
+    );
+  }
   return type.includes("application/json") ? res.json() : res.blob();
 }
 

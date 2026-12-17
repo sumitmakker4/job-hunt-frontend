@@ -31,12 +31,11 @@ function Root() {
   if (error)
     return (
       <div className="mx-auto mt-24 max-w-lg rounded-xl border border-rose-200 bg-rose-50 p-6 text-rose-800">
-        <div className="font-semibold">Can't reach the server</div>
-        <p className="mt-1 text-sm">
-          If it's hosted on a free plan it may be waking up (takes ~30–60s). Reload in a moment. Running locally? Start it with{" "}
-          <code className="rounded bg-rose-100 px-1">./start.sh</code>.
+        <div className="font-semibold">Can't reach the backend</div>
+        <p className="mt-1 text-sm">{error}</p>
+        <p className="mt-2 text-xs opacity-70">
+          Running locally? Start the backend with <code className="rounded bg-rose-100 px-1">docker compose up</code> in its folder.
         </p>
-        <p className="mt-2 text-xs opacity-70">{error}</p>
         <button className="btn mt-3" onClick={loadMe}>
           Try again
         </button>
@@ -46,7 +45,7 @@ function Root() {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-3 text-slate-400">
         <div className="h-8 w-8 animate-spin rounded-full border-2 border-slate-200 border-t-indigo-600" />
-        <div className="text-sm">Loading… (a sleeping free server can take ~30s to wake up)</div>
+        <div className="text-sm">Connecting… (a sleeping free server can take up to a minute to wake up)</div>
       </div>
     );
   if (me === null) return <AuthPage onLoggedIn={loadMe} />;
