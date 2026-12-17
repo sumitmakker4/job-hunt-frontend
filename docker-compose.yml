@@ -1,0 +1,16 @@
+# Frontend dev server:   docker compose up   ->  http://localhost:5180
+# Start the backend first (backend/docker-compose.yml). Code changes show up instantly.
+services:
+  web:
+    image: node:22-alpine
+    working_dir: /app
+    command: sh -c "npm install && npm run dev"
+    ports:
+      - "5180:5180"
+    environment:
+      API_PROXY_TARGET: http://host.docker.internal:8010
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - .:/app
+      - /app/node_modules

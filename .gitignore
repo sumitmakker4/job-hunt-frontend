@@ -1,0 +1,7 @@
+# settings (only .env.example is shared)
+.env
+.env.*
+!.env.example
+
+node_modules/
+dist/
