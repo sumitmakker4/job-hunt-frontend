@@ -7,10 +7,11 @@ services:
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
     routes:
-      # If Render gave the API a different address, change it here (Render shows it on the API's page).
+      # Put YOUR backend's address here (Render shows it at the top of the backend's page),
+      # keeping /api/* at the end. Or set this rule in the site's Redirects/Rewrites settings.
       - type: rewrite
         source: /api/*
-        destination: https://job-hunt-backend-6lvr.onrender.com/api/*
+        destination: https://YOUR-BACKEND.onrender.com/api/*
       - type: rewrite
         source: /*
         destination: /index.html

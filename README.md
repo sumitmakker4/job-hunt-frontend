@@ -48,9 +48,23 @@ The app calls `/api/...`, and that's forwarded to the backend set in **`API_PROX
 
 ### Render (free static site)
 
-**New + → Blueprint** → pick this repo. It reads `render.yaml` and creates **job-hunt**, a static site that forwards
-`/api` to the backend's address (set in `render.yaml`). If your backend has a different address, change it in `render.yaml`
-(or in the site's **Redirects/Rewrites** settings on Render). The static site never sleeps.
+Deploy the [backend](https://github.com/sumitmakker4/job-hunt-backend) first and copy its address (e.g.
+`https://my-job-hunt-api.onrender.com`). Then on Render, **New + → Static Site** → pick this repo:
+
+| Field | Value |
+|---|---|
+| Build Command | `npm ci && npm run build` |
+| Publish Directory | `dist` |
+
+When it's created, open the site's **Redirects/Rewrites** settings and add these two rules, in this order:
+
+| Source | Destination | Action |
+|---|---|---|
+| `/api/*` | `https://<your-backend>.onrender.com/api/*` | Rewrite |
+| `/*` | `/index.html` | Rewrite |
+
+The destination must end in `/api/*`. (Using **New + → Blueprint** instead? Put your backend's address in
+`render.yaml` first.) The static site never sleeps.
 
 ### Your own server
 
